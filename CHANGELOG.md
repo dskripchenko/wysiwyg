@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.16.2
+
+### Fixed
+
+- Types for `require()` under `moduleResolution: node16` and `nodenext`. A CommonJS host read `dist/index.d.ts` as ESM ("Masquerading as ESM"). The build now writes a `.d.cts` twin of every declaration (relative specifiers point at `.cjs`) and `exports["."].require.types` points at `dist/index.d.cts`.
+
+### Changed
+
+- `sideEffects: ["**/*.css"]`: bundlers can tree-shake the JS, while `@dskripchenko/wysiwyg/style.css` is kept. The entry has no import-time side effects.
+- `engines.node: ">=20"`, the versions CI runs.
+- Dev dependencies updated for `npm audit` (vue 3.5.48, vitest 5, vue-tsc 3). `npm audit --omit=dev` reports 0 vulnerabilities; nothing in the published package changed except the declaration maps. 12 moderate dev-only advisories remain (ReDoS-type, in the `vite-plugin-dts` and `@vue/test-utils` chains). `vite-plugin-dts` 5 was not adopted: it loosens the published `.vue.d.ts` types.
+
 ## 0.16.1
 
 ### Fixed

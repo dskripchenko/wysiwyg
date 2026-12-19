@@ -3,7 +3,7 @@ import { tmpdir } from 'os'
 import { join } from 'path'
 import ts from 'typescript'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { withNodeEsmSpecifiers } from '../../build/nodeEsmSpecifiers'
+import { withCjsDeclarations, withNodeEsmSpecifiers } from '../../build/nodeEsmSpecifiers'
 
 // What `vite-plugin-dts` emits: `./X.vue` next to `X.vue.d.ts`, extensionless
 // files and a directory with an index.
@@ -82,5 +82,52 @@ describe('withNodeEsmSpecifiers', () => {
   it('refuses a specifier with no declaration file behind it', () => {
     writeFileSync(join(dir, 'broken.d.ts'), "export * from './missing';\n")
     expect(() => withNodeEsmSpecifiers(dir)).toThrow(/no declaration file for '\.\/missing'/)
+  })
+})
+
+describe('withCjsDeclarations', () => {
+  let dir: string
+
+  beforeEach(() => {
+    dir = mkdtempSync(join(tmpdir(), 'wysiwyg-cts-'))
+    for (const [name, content] of Object.entries(emitted)) {
+      mkdirSync(join(dir, name, '..'), { recursive: true })
+      writeFileSync(join(dir, name), content)
+    }
+    withNodeEsmSpecifiers(dir)
+    withCjsDeclarations(dir)
+    writeFileSync(join(dir, 'package.json'), '{ "type": "module" }')
+  })
+
+  afterEach(() => rmSync(dir, { recursive: true, force: true }))
+
+  function consumer(source: string): string[] {
+    const file = join(dir, 'consumer.cts')
+    writeFileSync(file, source)
+    const program = ts.createProgram([file], {
+      module: ts.ModuleKind.NodeNext,
+      moduleResolution: ts.ModuleResolutionKind.NodeNext,
+      strict: true,
+      noEmit: true,
+      types: [],
+    })
+    return ts.getPreEmitDiagnostics(program).map((d) => `TS${d.code}: ${ts.flattenDiagnosticMessageText(d.messageText, '\n')}`)
+  }
+
+  it('writes a .d.cts twin that points at .cjs', () => {
+    const twin = readFileSync(join(dir, 'index.d.cts'), 'utf8')
+    expect(twin).toContain("from './Widget.vue.cjs'")
+    expect(twin).toContain("from './engine/index.cjs'")
+    expect(twin).not.toMatch(/from '\.[^']*\.js'/)
+  })
+
+  it('types a CommonJS consumer under nodenext', () => {
+    const errors = consumer("import { Controller, toMarkdown } from './index.cjs';\nconst c: Controller = new Controller();\nc.run();\nconst s: string = toMarkdown('');\nvoid s;\n")
+    expect(errors).toEqual([])
+  })
+
+  it('does not fall back to any', () => {
+    const errors = consumer("import { toMarkdown } from './index.cjs';\nconst n: number = toMarkdown('');\nvoid n;\n")
+    expect(errors.some((e) => e.startsWith('TS2322'))).toBe(true)
   })
 })
