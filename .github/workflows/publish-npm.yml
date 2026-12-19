@@ -22,6 +22,8 @@ jobs:
   publish:
     name: Publish
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -95,6 +97,27 @@ jobs:
         run: npm publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: GitHub Release
+        if: steps.decide.outputs.publish == 'yes'
+        # Релиз на GitHub раньше создавали руками после публикации, и он
+        # отставал от npm. Заметки берём из раздела этой версии в CHANGELOG.
+        # Уже созданный релиз не трогаем: перезапуск не должен падать.
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.decide.outputs.version }}
+        run: |
+          TAG="v$VERSION"
+          if ! git ls-remote --exit-code --tags origin "refs/tags/$TAG" > /dev/null; then
+            echo "Тега $TAG нет — релиз не создаём."
+            exit 0
+          fi
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "Релиз $TAG уже есть."
+            exit 0
+          fi
+          awk -v h="## $VERSION" '$0 == h {f=1; next} /^## / {if (f) exit} f' CHANGELOG.md > notes.md
+          gh release create "$TAG" --title "$TAG" --notes-file notes.md --verify-tag
 
       - name: Summary
         run: |
