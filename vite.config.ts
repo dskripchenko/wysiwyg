@@ -3,6 +3,7 @@ import { resolve } from 'path'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import dts from 'vite-plugin-dts'
+import { withNodeEsmSpecifiers } from './build/nodeEsmSpecifiers'
 
 // The toolbar icons are bundled (no `lucide-vue-next` in a CDN import map); their license goes with them.
 const lucideLicense = readFileSync(resolve(__dirname, 'node_modules/lucide-vue-next/LICENSE'), 'utf8').trim()
@@ -16,7 +17,9 @@ export default defineConfig({
     dts({
       tsconfigPath: resolve(__dirname, 'tsconfig.json'),
       include: ['src/**/*.ts', 'src/**/*.vue'],
+      exclude: ['src/**/__tests__/**'],
       copyDtsFiles: false,
+      afterBuild: () => withNodeEsmSpecifiers(resolve(__dirname, 'dist')),
     }),
   ],
   resolve: {

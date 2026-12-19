@@ -34,6 +34,9 @@ jobs:
       - name: Type check
         run: npm run typecheck
 
+      - name: Lint
+        run: npm run lint
+
       # The suite runs in jsdom, which does not implement contenteditable:
       # bold toggling, markdown shortcuts and the slash filter all pass here
       # and can still be broken in a browser. A green run is a floor, not a

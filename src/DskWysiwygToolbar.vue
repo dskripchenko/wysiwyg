@@ -206,7 +206,7 @@ function onImage(): void {
         :title="text.toolbar.bold"
         @click="exec(() => controller?.chain().focus().bold().run())"
       >
-        <component v-if="icons.Bold" :is="UidIcon" :icon="icons.Bold" :size="14" />
+        <component :is="UidIcon" v-if="icons.Bold" :icon="icons.Bold" :size="14" />
         <strong v-else>B</strong>
       </button>
       <button
@@ -217,7 +217,7 @@ function onImage(): void {
         :title="text.toolbar.italic"
         @click="exec(() => controller?.chain().focus().italic().run())"
       >
-        <component v-if="icons.Italic" :is="UidIcon" :icon="icons.Italic" :size="14" />
+        <component :is="UidIcon" v-if="icons.Italic" :icon="icons.Italic" :size="14" />
         <em v-else>I</em>
       </button>
       <button
@@ -228,7 +228,7 @@ function onImage(): void {
         :title="text.toolbar.underline"
         @click="exec(() => controller?.chain().focus().underline().run())"
       >
-        <component v-if="icons.Underline" :is="UidIcon" :icon="icons.Underline" :size="14" />
+        <component :is="UidIcon" v-if="icons.Underline" :icon="icons.Underline" :size="14" />
         <u v-else>U</u>
       </button>
       <button
@@ -239,7 +239,7 @@ function onImage(): void {
         :title="text.toolbar.strike"
         @click="exec(() => controller?.chain().focus().strike().run())"
       >
-        <component v-if="icons.Strikethrough" :is="UidIcon" :icon="icons.Strikethrough" :size="14" />
+        <component :is="UidIcon" v-if="icons.Strikethrough" :icon="icons.Strikethrough" :size="14" />
         <s v-else>S</s>
       </button>
       <button
@@ -250,7 +250,7 @@ function onImage(): void {
         :title="text.toolbar.code"
         @click="exec(() => controller?.chain().focus().code().run())"
       >
-        <component v-if="icons.Code" :is="UidIcon" :icon="icons.Code" :size="14" />
+        <component :is="UidIcon" v-if="icons.Code" :icon="icons.Code" :size="14" />
         <code v-else>&lt;/&gt;</code>
       </button>
 
@@ -262,7 +262,7 @@ function onImage(): void {
         :title="text.toolbar.h1"
         @click="exec(() => controller?.chain().focus().heading(1).run())"
       >
-        <component v-if="icons.Heading1" :is="UidIcon" :icon="icons.Heading1" :size="14" />
+        <component :is="UidIcon" v-if="icons.Heading1" :icon="icons.Heading1" :size="14" />
         <span v-else>H1</span>
       </button>
       <button
@@ -273,7 +273,7 @@ function onImage(): void {
         :title="text.toolbar.h2"
         @click="exec(() => controller?.chain().focus().heading(2).run())"
       >
-        <component v-if="icons.Heading2" :is="UidIcon" :icon="icons.Heading2" :size="14" />
+        <component :is="UidIcon" v-if="icons.Heading2" :icon="icons.Heading2" :size="14" />
         <span v-else>H2</span>
       </button>
       <button
@@ -284,7 +284,7 @@ function onImage(): void {
         :title="text.toolbar.h3"
         @click="exec(() => controller?.chain().focus().heading(3).run())"
       >
-        <component v-if="icons.Heading3" :is="UidIcon" :icon="icons.Heading3" :size="14" />
+        <component :is="UidIcon" v-if="icons.Heading3" :icon="icons.Heading3" :size="14" />
         <span v-else>H3</span>
       </button>
       <button
@@ -295,7 +295,7 @@ function onImage(): void {
         :title="text.toolbar.paragraph"
         @click="exec(() => controller?.chain().focus().paragraph().run())"
       >
-        <component v-if="icons.Pilcrow" :is="UidIcon" :icon="icons.Pilcrow" :size="14" />
+        <component :is="UidIcon" v-if="icons.Pilcrow" :icon="icons.Pilcrow" :size="14" />
         <span v-else>¶</span>
       </button>
 
@@ -307,7 +307,7 @@ function onImage(): void {
         :title="text.toolbar.bulletList"
         @click="exec(() => controller?.chain().focus().bulletList().run())"
       >
-        <component v-if="icons.List" :is="UidIcon" :icon="icons.List" :size="14" />
+        <component :is="UidIcon" v-if="icons.List" :icon="icons.List" :size="14" />
         <span v-else>•</span>
       </button>
       <button
@@ -318,7 +318,7 @@ function onImage(): void {
         :title="text.toolbar.orderedList"
         @click="exec(() => controller?.chain().focus().orderedList().run())"
       >
-        <component v-if="icons.ListOrdered" :is="UidIcon" :icon="icons.ListOrdered" :size="14" />
+        <component :is="UidIcon" v-if="icons.ListOrdered" :icon="icons.ListOrdered" :size="14" />
         <span v-else>1.</span>
       </button>
 
@@ -330,7 +330,7 @@ function onImage(): void {
         :title="text.toolbar.blockquote"
         @click="exec(() => controller?.chain().focus().blockquote().run())"
       >
-        <component v-if="icons.Quote" :is="UidIcon" :icon="icons.Quote" :size="14" />
+        <component :is="UidIcon" v-if="icons.Quote" :icon="icons.Quote" :size="14" />
         <span v-else>&ldquo;&rdquo;</span>
       </button>
       <button
@@ -341,7 +341,7 @@ function onImage(): void {
         :title="text.toolbar.codeBlock"
         @click="exec(() => controller?.chain().focus().codeBlock().run())"
       >
-        <component v-if="icons.Code2" :is="UidIcon" :icon="icons.Code2" :size="14" />
+        <component :is="UidIcon" v-if="icons.Code2" :icon="icons.Code2" :size="14" />
         <span v-else>{ }</span>
       </button>
 
@@ -353,7 +353,7 @@ function onImage(): void {
         :title="text.toolbar.link"
         @click="onLink"
       >
-        <component v-if="icons.Link2" :is="UidIcon" :icon="icons.Link2" :size="14" />
+        <component :is="UidIcon" v-if="icons.Link2" :icon="icons.Link2" :size="14" />
         <span v-else>🔗</span>
       </button>
       <button
@@ -364,7 +364,7 @@ function onImage(): void {
         :title="text.toolbar.image"
         @click="onImage"
       >
-        <component v-if="icons.Image" :is="UidIcon" :icon="icons.Image" :size="14" />
+        <component :is="UidIcon" v-if="icons.Image" :icon="icons.Image" :size="14" />
         <span v-else>🖼</span>
       </button>
 
@@ -376,7 +376,7 @@ function onImage(): void {
         :title="text.toolbar.horizontalRule"
         @click="exec(() => controller?.chain().focus().horizontalRule().run())"
       >
-        <component v-if="icons.Minus" :is="UidIcon" :icon="icons.Minus" :size="14" />
+        <component :is="UidIcon" v-if="icons.Minus" :icon="icons.Minus" :size="14" />
         <span v-else>—</span>
       </button>
 
@@ -390,7 +390,7 @@ function onImage(): void {
           ? controller?.chain().focus().addRowAfter().run()
           : controller?.chain().focus().insertTable(3, 3).run())"
       >
-        <component v-if="icons.Table" :is="UidIcon" :icon="icons.Table" :size="14" />
+        <component :is="UidIcon" v-if="icons.Table" :icon="icons.Table" :size="14" />
         <span v-else>▦</span>
       </button>
 
@@ -402,7 +402,7 @@ function onImage(): void {
         :title="text.toolbar.undo"
         @click="exec(() => controller?.chain().undo().run())"
       >
-        <component v-if="icons.Undo" :is="UidIcon" :icon="icons.Undo" :size="14" />
+        <component :is="UidIcon" v-if="icons.Undo" :icon="icons.Undo" :size="14" />
         <span v-else>↶</span>
       </button>
       <button
@@ -413,7 +413,7 @@ function onImage(): void {
         :title="text.toolbar.redo"
         @click="exec(() => controller?.chain().redo().run())"
       >
-        <component v-if="icons.Redo" :is="UidIcon" :icon="icons.Redo" :size="14" />
+        <component :is="UidIcon" v-if="icons.Redo" :icon="icons.Redo" :size="14" />
         <span v-else>↷</span>
       </button>
 
@@ -425,7 +425,7 @@ function onImage(): void {
         :title="sourceActive ? text.toolbar.sourceBack : text.toolbar.source"
         @click="emit('toggle-source')"
       >
-        <component v-if="icons.FileCode" :is="UidIcon" :icon="icons.FileCode" :size="14" />
+        <component :is="UidIcon" v-if="icons.FileCode" :icon="icons.FileCode" :size="14" />
         <span v-else>&lt;/&gt;</span>
       </button>
 
@@ -437,7 +437,7 @@ function onImage(): void {
         :aria-pressed="fullscreenActive"
         @click="emit('toggle-fullscreen')"
       >
-        <component v-if="fullscreenActive ? icons.Minimize : icons.Maximize" :is="UidIcon" :icon="fullscreenActive ? icons.Minimize : icons.Maximize" :size="14" />
+        <component :is="UidIcon" v-if="fullscreenActive ? icons.Minimize : icons.Maximize" :icon="fullscreenActive ? icons.Minimize : icons.Maximize" :size="14" />
         <span v-else>{{ fullscreenActive ? '⤡' : '⤢' }}</span>
       </button>
     </template>

@@ -960,12 +960,14 @@ defineExpose({
     />
     </Teleport>
     <div v-if="sourceMode" class="dsk-wysiwyg__source-wrap">
+      <!-- eslint-disable vue/no-v-html -- highlight() escapes every token -->
       <pre
         ref="sourceHighlightRef"
         class="dsk-wysiwyg__source-highlight"
         aria-hidden="true"
         v-html="highlightedSource"
       />
+      <!-- eslint-enable vue/no-v-html -->
       <textarea
         class="dsk-wysiwyg__source"
         :value="sourceValue"
