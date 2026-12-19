@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.16.1
+
+### Fixed
+
+- Types under `moduleResolution: node16` and `nodenext` (#28). The published `.d.ts` files re-exported `./X.vue` and used extensionless relative specifiers, which those resolutions do not resolve: a project got TS2307 and TS2834, or, with `skipLibCheck`, every export of the package as `any`. The relative specifiers in the declarations now carry the `.js` extension of the file that exists (`./DskWysiwyg.vue.js`, `./engine/index.js`), which `bundler` resolution reads too.
 ## 0.16.0
 
 ### Added
