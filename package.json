@@ -48,7 +48,7 @@
     "build": "vue-tsc --noEmit && vite build",
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint": "eslint . --ext .ts,.vue",
+    "lint": "eslint .",
     "typecheck": "vue-tsc --noEmit"
   },
   "peerDependencies": {
@@ -64,7 +64,10 @@
     "@dskripchenko/ui": "^1.31.2",
     "@types/node": "^22.10.0",
     "@vitejs/plugin-vue": "^6.0.8",
+    "@vue/eslint-config-typescript": "^14.9.0",
     "@vue/test-utils": "^2.4.6",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.13.0",
     "jsdom": "^25.0.1",
     "lucide-vue-next": "^0.469.0",
     "typescript": "^5.6.3",

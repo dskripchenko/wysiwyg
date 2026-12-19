@@ -82,7 +82,7 @@ describe('bubble', () => {
 })
 
 describe('bubble actions', () => {
-  const icon = defineComponent({ props: { size: Number }, setup: (p) => () => h('svg', { 'data-icon': '', width: p.size }) })
+  const icon = defineComponent({ props: { size: { type: Number, default: 16 } }, setup: (p) => () => h('svg', { 'data-icon': '', width: p.size }) })
 
   it('shows the host\'s actions after a divider, and runs them on the selection', async () => {
     const calls: Array<{ text: string; block: number }> = []

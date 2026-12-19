@@ -26,7 +26,6 @@ describe('sanitizeHtml', () => {
   })
 
   it('rejects javascript: URLs', () => {
-    // eslint-disable-next-line no-script-url
     const html = '<a href="javascript:alert(1)">x</a>'
     const out = sanitizeHtml(html)
     expect(out).not.toContain('javascript:')
