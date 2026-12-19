@@ -27,3 +27,22 @@ export function withNodeEsmSpecifiers(dir: string): void {
     }
   }
 }
+
+// A `require()` host under node16 reads `dist/index.d.ts` as ESM (the package is
+// `"type": "module"`) and reports "Masquerading as ESM". Each declaration gets a
+// `.d.cts` twin whose relative specifiers point at `.cjs`, which resolves to
+// the twin of the same name.
+export function withCjsDeclarations(dir: string): void {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name)
+    if (entry.isDirectory()) {
+      withCjsDeclarations(path)
+    } else if (entry.name.endsWith('.d.ts')) {
+      const source = readFileSync(path, 'utf8')
+      const twin = source.replace(specifier, (whole, lead: string, quote: string, spec: string) =>
+        spec.endsWith('.js') ? `${lead}${quote}${spec.slice(0, -3)}.cjs${quote}` : whole,
+      )
+      writeFileSync(path.replace(/\.d\.ts$/, '.d.cts'), twin)
+    }
+  }
+}
